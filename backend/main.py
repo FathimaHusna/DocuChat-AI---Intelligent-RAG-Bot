@@ -3,9 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import os
+import sys
 import uuid
 from dotenv import load_dotenv
 from sqlalchemy.orm import Session
+
+# Add current directory to sys.path to fix imports
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from rag import RAGChatbot
 from database import init_db, get_db, ChatHistory
 
@@ -129,6 +134,6 @@ async def telegram_webhook(request: Request, db: Session = Depends(get_db)):
     return {"status": "success"}
 
 # Mount static files (Frontend)
-# Ensure the directory exists or handle it gracefully if running backend-only
-if os.path.exists("../frontend"):
-    app.mount("/", StaticFiles(directory="../frontend", html=True), name="static")
+frontend_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../frontend")
+if os.path.exists(frontend_path):
+    app.mount("/", StaticFiles(directory=frontend_path, html=True), name="static")
