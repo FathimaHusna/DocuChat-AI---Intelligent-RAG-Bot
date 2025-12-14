@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+langchain
+langchain-community
+langchain-openai
+chromadb
+pypdf
+python-dotenv
+tiktoken
+sqlalchemy
+
